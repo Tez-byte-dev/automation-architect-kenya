@@ -148,9 +148,109 @@ const EXTRAS = [
   ['SEO setup on a site you already have', '20,000'],
   ['Google Business Profile — claimed and set up properly', '15,000'],
   ['Content engine — one video becomes a week of posts', '90,000'],
-  ['Monthly support and changes', '40,000 – 80,000 / month'],
+  ['Monthly support for automation systems', '40,000 – 80,000 / month'],
   ['One-off automation (single job, single tool)', 'from 20,000'],
 ]
+
+/* Schools are a different sale from a hotel or a garage: a parent chooses a
+   school once, on a phone, in November. So the fees page and the admissions
+   form matter more than anything else, and the three pieces — site, search,
+   Google listing — are worthless apart. Priced as one thing, at a genuine
+   discount against buying them separately from the table above. */
+const SCHOOL_PACKAGES = [
+  {
+    name: 'Starter',
+    price: '30,000',
+    deposit: '15,000',
+    time: 'About 4 days',
+    who: 'A school that wants to be findable this term',
+    bullets: [
+      'Three pages — who you are, what you offer, how to reach you',
+      'WhatsApp button straight to the school office',
+      'Google Business Profile claimed and filled in',
+      'Works on a parent’s phone on one bar of signal',
+    ],
+    featured: false,
+  },
+  {
+    name: 'School Package',
+    price: '65,000',
+    deposit: '25,000',
+    time: 'About a week',
+    who: 'Private primaries, academies, junior secondaries',
+    bullets: [
+      'Six pages — Home, About, Academics, Admissions, Fees, Contact',
+      'Admissions enquiry form that lands on the school’s WhatsApp',
+      'Your fee structure published — almost no school does this',
+      'Term dates that update themselves and never show a stale term',
+      'Google Business Profile claimed, verified and photographed',
+      'SEO setup, sitemap submitted, Search Console connected',
+      'Domain and hosting for the first year',
+    ],
+    featured: true,
+    note: 'Website 45,000 + SEO 13,000 + Business Profile 15,000 = 73,000. This is 65,000.',
+  },
+  {
+    name: 'School + Automation',
+    price: '95,000',
+    deposit: '40,000',
+    time: 'About 10 days',
+    who: 'Schools losing enquiries to a busy office',
+    bullets: [
+      'Everything in the School Package',
+      'Every enquiry logged automatically — nothing lost',
+      'The parent gets an instant reply with your fee structure',
+      'The office phone alerted within ten seconds',
+      'Weekly list of who enquired and who was never answered',
+    ],
+    featured: false,
+    note: 'Components separately: 108,000. Bundled at 95,000.',
+  },
+]
+
+/* The site had no recurring offer at all, which was the biggest gap on it.
+   One-off builds mean hunting for the next client forever. */
+const MONTHLY = [
+  {
+    name: 'Website Care',
+    price: '5,000',
+    who: 'Keep the site current',
+    bullets: [
+      'Hosting, backups and security',
+      'Term dates and results kept up to date',
+      'Photo refreshes when you send them',
+      'One hour of changes a month',
+    ],
+    featured: false,
+  },
+  {
+    name: 'Social — Growth',
+    price: '18,000',
+    who: 'Facebook and Instagram, properly run',
+    bullets: [
+      'Twelve posts a month — three a week',
+      'Written, designed and scheduled for you',
+      'Comments and messages answered the same day',
+      'Admissions push every November to January',
+      'A short report each month, in plain language',
+    ],
+    featured: true,
+  },
+  {
+    name: 'Growth + Care',
+    price: '22,000',
+    who: 'Both, at less than the two together',
+    bullets: [
+      'Everything in Social — Growth',
+      'Everything in Website Care',
+      'One person responsible for all of it',
+      'Saves 1,000 a month against buying both',
+    ],
+    featured: false,
+  },
+]
+
+const SOCIAL_LIGHT = ['Social — Presence · six posts a month, one platform', '9,000 / month']
 
 /* The gap between SEO as sold and SEO as delivered is where this industry
    earned its reputation. The scope goes on the page. */
@@ -181,6 +281,14 @@ export const FAQS = [
   {
     q: 'Do I need SEO as well?',
     a: 'If nobody can find the site, it cannot do its job. SEO setup is KSh 20,000 on its own, or KSh 13,000 more when bought with a website, because the technical work overlaps and you should not pay for it twice. What it will not do is promise you position one — nobody can promise that honestly.',
+  },
+  {
+    q: 'What does a school website cost in Kenya?',
+    a: 'KSh 65,000 for the School Package — six pages including a published fee structure, an admissions form that lands on the school WhatsApp, your Google Business Profile claimed and verified, SEO setup, and the domain and hosting for the first year. Bought separately those three pieces come to KSh 73,000, so the package saves you KSh 8,000. A three-page Starter is KSh 30,000, and KSh 95,000 adds the automation that replies to every parent instantly and alerts the office in ten seconds.',
+  },
+  {
+    q: 'Do you handle social media as well?',
+    a: 'Yes, monthly. KSh 9,000 a month for six posts on one platform, or KSh 18,000 for twelve posts a month across Facebook and Instagram with comments and messages answered the same day and an admissions push every November to January. Website care — hosting, backups, term dates, results, photo changes — is KSh 5,000 a month, or KSh 22,000 for both together. Three months minimum, then month to month.',
   },
   {
     q: 'How long does it take?',
@@ -414,7 +522,157 @@ export default function App() {
             </ul>
           </div>
 
-          <div className="mt-6 rounded-2xl border border-cx-border bg-cx-bg p-7">
+          {/* ---------------- schools ---------------- */}
+          <div className="mt-20">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-cx-accent">
+              For schools
+            </p>
+            <h2 className="text-3xl sm:text-4xl">If you run a school</h2>
+            <p className="mt-5 max-w-2xl text-lg text-cx-muted">
+              A parent chooses a school once, on a phone, usually in November — and
+              the first thing they look for is the fee structure. Almost no school
+              in this county publishes it. The site, the search setup and the Google
+              listing are worth very little apart, so they are sold as one thing.
+            </p>
+
+            <div className="mt-12 grid gap-6 lg:grid-cols-3">
+              {SCHOOL_PACKAGES.map((p) => (
+                <div
+                  key={p.name}
+                  className={
+                    'relative flex flex-col rounded-2xl border p-7 transition ' +
+                    (p.featured
+                      ? 'border-cx-accent bg-cx-surface shadow-xl shadow-cx-accent/10'
+                      : 'border-cx-border bg-cx-bg hover:border-cx-accent/40')
+                  }
+                >
+                  {p.featured && (
+                    <span className="absolute -top-3 left-7 rounded-full bg-gradient-to-r from-cx-accent to-cx-accent-end px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+                      Best value
+                    </span>
+                  )}
+                  <h3 className="font-display text-xl font-bold">{p.name}</h3>
+                  <p className="mt-4 flex items-baseline gap-1.5">
+                    <span className="text-sm font-semibold text-cx-muted">KSh</span>
+                    <span className="font-display text-4xl font-extrabold tracking-tight">{p.price}</span>
+                  </p>
+                  <p className="mt-2 text-sm text-cx-muted">{p.time} · {p.who}</p>
+
+                  <ul className="mt-7 flex-1 space-y-3 text-sm leading-relaxed text-cx-muted">
+                    {p.bullets.map((b) => (
+                      <li key={b} className="flex gap-3">
+                        <span className="mt-0.5 shrink-0 text-cx-accent">✓</span>
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {p.note && (
+                    <p className="mt-6 rounded-lg border border-cx-accent/30 bg-cx-accent/5 px-3 py-2 text-xs text-cx-muted">
+                      {p.note}
+                    </p>
+                  )}
+
+                  <p className="mt-4 border-t border-cx-border pt-4 text-xs text-cx-muted">
+                    KSh {p.deposit} to start, the rest when it works
+                  </p>
+
+                  <a
+                    href={waLink(`Hi John, I run a school and I'm interested in the ${p.name} (KSh ${p.price}).`)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={
+                      'mt-5 rounded-xl px-5 py-3.5 text-center font-semibold transition ' +
+                      (p.featured
+                        ? 'bg-gradient-to-r from-cx-accent to-cx-accent-end text-white hover:opacity-90'
+                        : 'border border-cx-border hover:bg-cx-surface')
+                    }
+                  >
+                    Ask about this
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* ---------------- monthly ---------------- */}
+          <div className="mt-20">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-cx-accent">
+              Monthly
+            </p>
+            <h2 className="text-3xl sm:text-4xl">Keeping it going</h2>
+            <p className="mt-5 max-w-2xl text-lg text-cx-muted">
+              A website that is never updated stops working within a year, and a
+              Facebook page that goes quiet for three months tells a parent more
+              than any advert. These are month to month after the first three.
+            </p>
+
+            <div className="mt-12 grid gap-6 lg:grid-cols-3">
+              {MONTHLY.map((m) => (
+                <div
+                  key={m.name}
+                  className={
+                    'relative flex flex-col rounded-2xl border p-7 transition ' +
+                    (m.featured
+                      ? 'border-cx-accent bg-cx-surface shadow-xl shadow-cx-accent/10'
+                      : 'border-cx-border bg-cx-bg hover:border-cx-accent/40')
+                  }
+                >
+                  {m.featured && (
+                    <span className="absolute -top-3 left-7 rounded-full bg-gradient-to-r from-cx-accent to-cx-accent-end px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+                      Most asked for
+                    </span>
+                  )}
+                  <h3 className="font-display text-xl font-bold">{m.name}</h3>
+                  <p className="mt-4 flex items-baseline gap-1.5">
+                    <span className="text-sm font-semibold text-cx-muted">KSh</span>
+                    <span className="font-display text-4xl font-extrabold tracking-tight">{m.price}</span>
+                    <span className="text-sm font-semibold text-cx-muted">/ month</span>
+                  </p>
+                  <p className="mt-2 text-sm text-cx-muted">{m.who}</p>
+
+                  <ul className="mt-7 flex-1 space-y-3 text-sm leading-relaxed text-cx-muted">
+                    {m.bullets.map((b) => (
+                      <li key={b} className="flex gap-3">
+                        <span className="mt-0.5 shrink-0 text-cx-accent">✓</span>
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <a
+                    href={waLink(`Hi John, I'm interested in ${m.name} (KSh ${m.price} a month).`)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={
+                      'mt-6 rounded-xl px-5 py-3.5 text-center font-semibold transition ' +
+                      (m.featured
+                        ? 'bg-gradient-to-r from-cx-accent to-cx-accent-end text-white hover:opacity-90'
+                        : 'border border-cx-border hover:bg-cx-surface')
+                    }
+                  >
+                    Ask about this
+                  </a>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-6 rounded-2xl border border-cx-border bg-cx-bg p-7">
+              <ul className="space-y-3 text-sm text-cx-muted">
+                <li className="flex justify-between gap-6">
+                  <span>{SOCIAL_LIGHT[0]}</span>
+                  <span className="whitespace-nowrap font-semibold text-cx-text">KSh {SOCIAL_LIGHT[1]}</span>
+                </li>
+              </ul>
+              <p className="mt-5 border-t border-cx-border pt-4 text-xs text-cx-muted">
+                Three months minimum on any monthly plan, then month to month. Stop
+                whenever you like after that — the website and the accounts are
+                yours either way.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-20 rounded-2xl border border-cx-border bg-cx-bg p-7">
             <h3 className="font-display text-xl font-bold">
               What SEO setup actually means
             </h3>
