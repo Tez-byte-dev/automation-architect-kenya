@@ -522,13 +522,33 @@ export default function App() {
             </ul>
           </div>
 
-          {/* ---------------- schools ---------------- */}
-          <div className="mt-20">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-cx-accent">
-              For schools
-            </p>
-            <h2 className="text-3xl sm:text-4xl">If you run a school</h2>
-            <p className="mt-5 max-w-2xl text-lg text-cx-muted">
+          {/* ---------------- schools ----------------
+              Most visitors are not schools, so this stays folded away. A native
+              <details> rather than a React toggle, for three reasons: it needs no
+              JavaScript, it works on a keyboard, and the pricing stays in the HTML
+              where Google can still read it. A conditional render would have hidden
+              it from search as well as from the reader. */}
+          <details className="group mt-20 rounded-2xl border border-cx-border bg-cx-bg p-7 transition open:border-cx-accent/50">
+            <summary className="flex cursor-pointer items-center justify-between gap-5">
+              <span>
+                <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-cx-accent">
+                  For schools
+                </span>
+                <span className="font-display block text-xl font-bold sm:text-2xl">
+                  Do you run a school?
+                </span>
+                <span className="mt-1.5 block text-sm text-cx-muted">
+                  Schools are priced differently — one package covers the website,
+                  the search setup and the Google listing.
+                </span>
+              </span>
+              <span className="shrink-0 rounded-xl border border-cx-border px-4 py-3 text-sm font-semibold transition group-hover:border-cx-accent/60 group-open:bg-cx-surface">
+                <span className="group-open:hidden">Show me →</span>
+                <span className="hidden group-open:inline">Hide ↑</span>
+              </span>
+            </summary>
+
+            <p className="mt-8 max-w-2xl text-lg text-cx-muted">
               A parent chooses a school once, on a phone, usually in November — and
               the first thing they look for is the fee structure. Almost no school
               in this county publishes it. The site, the search setup and the Google
@@ -593,7 +613,7 @@ export default function App() {
                 </div>
               ))}
             </div>
-          </div>
+          </details>
 
           {/* ---------------- monthly ---------------- */}
           <div className="mt-20">

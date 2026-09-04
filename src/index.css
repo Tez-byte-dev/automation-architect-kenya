@@ -96,3 +96,9 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* The schools block is a native <details>. Hide the default disclosure triangle
+   so the summary reads as a card, not a bullet — the arrow in the button says
+   everything the marker would. */
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
