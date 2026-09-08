@@ -12,12 +12,10 @@ import { useEffect, useState } from 'react'
    SALES-KIT.md: never show USD and KES pricing to the same person.
 --------------------------------------------------------------------------- */
 
-const WHATSAPP = '254717252826'
-const CONTACT_EMAIL = 'hello@automationarchitecthq.com'
+import { submitOrHandOff, fetchOrNull, waLink, WHATSAPP, CONTACT_EMAIL } from './leadFallback'
+
 const WEBHOOK_URL = 'https://n8n.automationarchitecthq.com/webhook/kenya-lead'
 const AVAILABILITY_URL = 'https://n8n.automationarchitecthq.com/webhook/availability'
-
-const waLink = (msg) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`
 
 /* -------------------------------------------------------------------------- */
 
@@ -26,10 +24,9 @@ function Availability() {
 
   useEffect(() => {
     let alive = true
-    fetch(AVAILABILITY_URL)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => alive && d && setAvail(d))
-      .catch(() => {})
+    // fetchOrNull gives up after a few seconds. If the server is unreachable
+    // this resolves to null and the strip simply never appears.
+    fetchOrNull(AVAILABILITY_URL).then((d) => alive && d && setAvail(d))
     return () => {
       alive = false
     }
@@ -326,6 +323,9 @@ export default function App() {
   const [sent, setSent] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  // Set when the webhook could not be reached. Holds the visitor's own words,
+  // already composed into a WhatsApp message they only have to tap to send.
+  const [handOff, setHandOff] = useState(null)
 
   async function submit(e) {
     e.preventDefault()
@@ -343,19 +343,21 @@ export default function App() {
       return
     }
     setBusy(true)
-    try {
-      const res = await fetch(WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      })
-      if (!res.ok) throw new Error('bad status')
-      setSent(true)
-    } catch {
-      setError('That did not go through. Please WhatsApp me instead — it is faster anyway.')
-    } finally {
-      setBusy(false)
-    }
+    const result = await submitOrHandOff({
+      url: WEBHOOK_URL,
+      payload,
+      subject: 'Enquiry from kenya.automationarchitecthq.com',
+      opener: 'Hi John — I filled in the form on your site.',
+      fields: [
+        ['Name', payload.name],
+        ['Business', payload.business],
+        ['Phone or email', payload.contact],
+        ['What takes the most time', payload.problem],
+      ],
+    })
+    setBusy(false)
+    if (result.ok) setSent(true)
+    else setHandOff(result)
   }
 
   return (
@@ -910,6 +912,49 @@ export default function App() {
             >
               Open WhatsApp
             </a>
+          </div>
+        ) : handOff ? (
+          /* The webhook did not answer. Nothing the visitor typed is lost —
+             it is already written into the message behind this button. */
+          <div className="mt-12 rounded-2xl border border-cx-accent bg-cx-surface p-9 text-left">
+            <h3 className="font-display text-2xl font-bold">
+              Let us do this the fast way.
+            </h3>
+            <p className="mt-4 text-cx-muted">
+              My form could not reach the server just now — that one is on me, not
+              on you. <strong className="text-cx-text">Nothing you typed is lost.</strong>{' '}
+              It is already written into the message below. Tap once and it comes
+              straight to my phone.
+            </p>
+
+            <pre className="mt-6 max-h-52 overflow-auto whitespace-pre-wrap rounded-xl border border-cx-border bg-cx-bg px-4 py-3.5 text-sm text-cx-muted">
+              {handOff.text}
+            </pre>
+
+            <div className="mt-7 flex flex-wrap gap-4">
+              <a
+                href={handOff.wa}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-xl bg-gradient-to-r from-cx-accent to-cx-accent-end px-7 py-3.5 text-[19px] font-bold text-white shadow-lg shadow-cx-accent/20 transition hover:opacity-90"
+              >
+                Send it on WhatsApp
+              </a>
+              <a
+                href={handOff.mailto}
+                className="rounded-xl border border-cx-border bg-cx-surface/60 px-7 py-3.5 text-[19px] font-semibold transition hover:bg-cx-surface"
+              >
+                Send it by email instead
+              </a>
+            </div>
+
+            <p className="mt-6 text-sm text-cx-muted">
+              Or call {' '}
+              <a href={`tel:+${WHATSAPP}`} className="text-cx-accent underline">
+                0717 252 826
+              </a>{' '}
+              — I answer the phone.
+            </p>
           </div>
         ) : (
           <form onSubmit={submit} className="mt-12 space-y-5">
