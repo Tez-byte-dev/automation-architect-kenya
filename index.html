@@ -249,6 +249,44 @@
   </head>
   <body>
     <div id="root"></div>
+
+    <!-- ---------------------------------------------------------------------
+         Search Console: "Page indexed without content", 19 Aug 2026. This page
+         carries good meta tags and JSON-LD, but the <body> a crawler receives
+         first is an empty <div id="root"> — no words at all until React runs.
+
+         Below is this page summarised in its own words, present in the first
+         byte of HTML. Every price and claim here must match what the rendered
+         page says. If the pricing changes, change this too. Prerendering at
+         build time is the real fix; this is the honest stopgap.
+    ---------------------------------------------------------------------- -->
+    <noscript>
+      <h1>Your enquiries arrive at night. Nobody answers until morning.</h1>
+      <p>
+        Somebody wants to book, buy or ask a question, and the reply comes
+        eleven hours later — after they have already messaged somebody else. I
+        build the websites and systems that answer immediately, chase the
+        follow-ups nobody remembers, and make sure no enquiry is ever lost.
+      </p>
+      <h2>What it costs</h2>
+      <ul>
+        <li>Starter — three pages, WhatsApp button, Google listing claimed: KSh 30,000</li>
+        <li>School Package — six pages or more, fee structure published, admissions form, SEO, Google Business Profile: KSh 65,000</li>
+        <li>School Package with automation — every enquiry answered instantly and logged: KSh 95,000</li>
+        <li>Website Care — hosting, backups, term dates, changes: KSh 5,000 a month</li>
+        <li>Social Growth with Care: KSh 22,000 a month</li>
+      </ul>
+      <p>
+        Fixed price in shillings, agreed before anything starts. 50% to start,
+        50% when it works.
+      </p>
+      <p>
+        John, The Automation Architect. Naro Moru, Nyeri County, working across
+        Kenya. WhatsApp or call
+        <a href="https://wa.me/254717252826">0717 252 826</a>, or email
+        <a href="mailto:hello@automationarchitecthq.com">hello@automationarchitecthq.com</a>.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
