@@ -355,10 +355,12 @@ function StudioServices({ heading, intro, items }) {
       <h2 className="text-[clamp(28px,4.4vw,44px)]">{heading}</h2>
       <p className="mt-3 max-w-[60ch] text-[17px] text-cx-muted">{intro}</p>
       <ul className="mt-8 grid gap-x-12 border-t border-cx-border sm:grid-cols-2">
-        {items.map(([name, line]) => (
+        {items.map(([name, line, price]) => (
           <li key={name} className="border-b border-cx-border py-5">
             <span className="block text-[17px] font-semibold text-cx-text">{name}</span>
             <span className="mt-1 block text-[16px] leading-relaxed text-cx-muted">{line}</span>
+            <span className="mt-2 block font-semibold text-cx-text">{price}</span>
+            <a href={waLink(`Hi John, I'd like a quote for: ${name}. My business is: `)} target="_blank" rel="noreferrer" className="mt-1 block w-fit font-semibold text-cx-accent hover:underline">Ask for a quote</a>
           </li>
         ))}
       </ul>
@@ -368,12 +370,12 @@ function StudioServices({ heading, intro, items }) {
 }
 
 const KE_SERVICES = [
-  ["Enquiry and follow-up automation", "Answers WhatsApp and web enquiries at night, books, reminds and chases payments."],
-  ["Owner dashboard app", "Fees, sales, stock and staff tasks in one private app on your phone."],
-  ["Videos for your business", "Short explainer and promo videos with subtitles, ready for WhatsApp, TikTok and Facebook."],
-  ["AI spokesperson", "Your photo and your own voice become a presenter for adverts and updates."],
-  ["Social media content", "One video a week turned into posts for every platform you use."],
-  ["Free guide and sign-up page", "A page that collects customer contacts and sends them a free guide automatically."],
+  ["Enquiry and follow-up automation", "Answers WhatsApp and web enquiries at night, books, reminds and chases payments.", "From KSh 25,000"],
+  ["Owner dashboard app", "Fees, sales, stock and staff tasks in one private app on your phone.", "From KSh 115,000"],
+  ["Videos for your business", "Short explainer and promo videos with subtitles, ready for WhatsApp, TikTok and Facebook.", "From KSh 39,000"],
+  ["AI spokesperson", "Your photo and your own voice become a presenter for adverts and updates.", "From KSh 12,000 per video"],
+  ["Social media content", "One video a week turned into posts for every platform you use.", "From KSh 23,000/month"],
+  ["Free guide and sign-up page", "A page that collects customer contacts and sends them a free guide automatically.", "From KSh 35,000"],
 ]
 
 export default function App() {
