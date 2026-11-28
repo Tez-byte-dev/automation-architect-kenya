@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import SideMenu from './SideMenu.jsx'
 
 /* ---------------------------------------------------------------------------
    Kenya landing page. Separate from hire.automationarchitecthq.com on purpose:
@@ -319,6 +320,62 @@ const STEPS = [
 
 /* -------------------------------------------------------------------------- */
 
+
+/* Website packages sit behind one button (Nov 2026): the studio now leads with
+   its content and automation services; websites are still offered. */
+function PackagesDrawer({ label, note, children }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <div id="packages" className="mx-auto max-w-[1100px] scroll-mt-6 px-6 py-12 sm:px-8">
+        <div className="flex flex-col items-start gap-4 rounded-2xl border border-cx-border bg-cx-surface p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div>
+            <h2 className="text-[22px] sm:text-[28px]">Need a website?</h2>
+            <p className="mt-1 text-[16px] text-cx-muted">{note}</p>
+          </div>
+          <button
+            type="button"
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+            className="rounded-lg border border-cx-accent px-6 py-3 text-[16px] font-semibold text-cx-accent transition hover:bg-cx-accent hover:text-cx-bg"
+          >
+            {open ? 'Hide packages' : label}
+          </button>
+        </div>
+      </div>
+      {open && children}
+    </>
+  )
+}
+
+const HUB_URL = 'https://automationarchitecthq.com'
+function StudioServices({ heading, intro, items }) {
+  return (
+    <section id="build" className="mx-auto max-w-[1100px] scroll-mt-6 px-6 py-20 sm:px-8" aria-label="Services">
+      <h2 className="text-[clamp(28px,4.4vw,44px)]">{heading}</h2>
+      <p className="mt-3 max-w-[60ch] text-[17px] text-cx-muted">{intro}</p>
+      <ul className="mt-8 grid gap-x-12 border-t border-cx-border sm:grid-cols-2">
+        {items.map(([name, line]) => (
+          <li key={name} className="border-b border-cx-border py-5">
+            <span className="block text-[17px] font-semibold text-cx-text">{name}</span>
+            <span className="mt-1 block text-[16px] leading-relaxed text-cx-muted">{line}</span>
+          </li>
+        ))}
+      </ul>
+      <a href={HUB_URL + '#services'} className="mt-6 inline-block font-semibold text-cx-accent hover:underline">All services at automationarchitecthq.com</a>
+    </section>
+  )
+}
+
+const KE_SERVICES = [
+  ["Enquiry and follow-up automation", "Answers WhatsApp and web enquiries at night, books, reminds and chases payments."],
+  ["Owner dashboard app", "Fees, sales, stock and staff tasks in one private app on your phone."],
+  ["Videos for your business", "Short explainer and promo videos with subtitles, ready for WhatsApp, TikTok and Facebook."],
+  ["AI spokesperson", "Your photo and your own voice become a presenter for adverts and updates."],
+  ["Social media content", "One video a week turned into posts for every platform you use."],
+  ["Free guide and sign-up page", "A page that collects customer contacts and sends them a free guide automatically."],
+]
+
 export default function App() {
   const [sent, setSent] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -362,6 +419,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-cx-bg text-cx-text">
+      <SideMenu here={[["What I build","#build"],["Website packages","#packages"],["How payment works","#pay"],["Free look at your business","#look"]]} />
       <Availability />
 
       {/* ---------------- hero ---------------- */}
@@ -369,7 +427,7 @@ export default function App() {
         <div className="cx-grid absolute inset-0 opacity-60" />
         <div
           className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
-          style={{ background: 'radial-gradient(circle, #FF512F 0%, #DD2476 45%, transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, #F4B000 0%, #FF8A3D 40%, transparent 70%)' }}
         />
         <div className="relative mx-auto max-w-6xl px-6 py-24 sm:py-32">
           <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-cx-border bg-cx-surface/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-cx-muted">
@@ -400,7 +458,7 @@ export default function App() {
               href={waLink("Hi John, I saw your site. I'd like to know what you could build for my business.")}
               target="_blank"
               rel="noreferrer"
-              className="rounded-xl bg-gradient-to-r from-cx-accent to-cx-accent-end px-8 py-4 text-[19px] font-bold text-white shadow-lg shadow-cx-accent/20 transition hover:opacity-90"
+              className="rounded-xl bg-gradient-to-r from-cx-accent to-cx-accent-end px-8 py-4 text-[19px] font-bold text-cx-bg shadow-lg shadow-cx-accent/20 transition hover:opacity-90"
             >
               WhatsApp me
             </a>
@@ -445,6 +503,9 @@ export default function App() {
         </p>
       </section>
 
+      <StudioServices heading="What I can build for your business" intro="Fixed price in shillings, agreed before I start. Every job begins with a free look at how you work now." items={KE_SERVICES} />
+
+      <PackagesDrawer label="See website packages" note="Websites on your own domain for schools, clinics and shops, with the enquiry system built in.">
       {/* ---------------- packages ---------------- */}
       <section className="border-y border-cx-border bg-cx-surface/30">
         <div className="mx-auto max-w-6xl px-6 py-24">
@@ -469,7 +530,7 @@ export default function App() {
                 }
               >
                 {p.featured && (
-                  <span className="absolute -top-3 left-7 rounded-full bg-gradient-to-r from-cx-accent to-cx-accent-end px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+                  <span className="absolute -top-3 left-7 rounded-full bg-gradient-to-r from-cx-accent to-cx-accent-end px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-cx-bg">
                     Most asked for
                   </span>
                 )}
@@ -502,7 +563,7 @@ export default function App() {
                   className={
                     'mt-5 rounded-xl px-5 py-3.5 text-center font-semibold transition ' +
                     (p.featured
-                      ? 'bg-gradient-to-r from-cx-accent to-cx-accent-end text-white hover:opacity-90'
+                      ? 'bg-gradient-to-r from-cx-accent to-cx-accent-end text-cx-bg hover:opacity-90'
                       : 'border border-cx-border hover:bg-cx-surface')
                   }
                 >
@@ -569,7 +630,7 @@ export default function App() {
                   }
                 >
                   {p.featured && (
-                    <span className="absolute -top-3 left-7 rounded-full bg-gradient-to-r from-cx-accent to-cx-accent-end px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+                    <span className="absolute -top-3 left-7 rounded-full bg-gradient-to-r from-cx-accent to-cx-accent-end px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-cx-bg">
                       Best value
                     </span>
                   )}
@@ -606,7 +667,7 @@ export default function App() {
                     className={
                       'mt-5 rounded-xl px-5 py-3.5 text-center font-semibold transition ' +
                       (p.featured
-                        ? 'bg-gradient-to-r from-cx-accent to-cx-accent-end text-white hover:opacity-90'
+                        ? 'bg-gradient-to-r from-cx-accent to-cx-accent-end text-cx-bg hover:opacity-90'
                         : 'border border-cx-border hover:bg-cx-surface')
                     }
                   >
@@ -641,7 +702,7 @@ export default function App() {
                   }
                 >
                   {m.featured && (
-                    <span className="absolute -top-3 left-7 rounded-full bg-gradient-to-r from-cx-accent to-cx-accent-end px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+                    <span className="absolute -top-3 left-7 rounded-full bg-gradient-to-r from-cx-accent to-cx-accent-end px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-cx-bg">
                       Most asked for
                     </span>
                   )}
@@ -669,7 +730,7 @@ export default function App() {
                     className={
                       'mt-6 rounded-xl px-5 py-3.5 text-center font-semibold transition ' +
                       (m.featured
-                        ? 'bg-gradient-to-r from-cx-accent to-cx-accent-end text-white hover:opacity-90'
+                        ? 'bg-gradient-to-r from-cx-accent to-cx-accent-end text-cx-bg hover:opacity-90'
                         : 'border border-cx-border hover:bg-cx-surface')
                     }
                   >
@@ -742,8 +803,10 @@ export default function App() {
         </div>
       </section>
 
+      </PackagesDrawer>
+
       {/* ---------------- how payment works ---------------- */}
-      <section className="mx-auto max-w-6xl px-6 py-24">
+      <section id="pay" className="mx-auto max-w-6xl scroll-mt-6 px-6 py-24">
         <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-cx-accent">
           No surprises
         </p>
@@ -764,7 +827,7 @@ export default function App() {
                 className={
                   'inline-flex h-8 w-8 items-center justify-center rounded-full font-display text-sm font-bold ' +
                   (s.n === '3' || s.n === '5'
-                    ? 'bg-gradient-to-r from-cx-accent to-cx-accent-end text-white'
+                    ? 'bg-gradient-to-r from-cx-accent to-cx-accent-end text-cx-bg'
                     : 'border border-cx-border text-cx-muted')
                 }
               >
@@ -813,8 +876,7 @@ export default function App() {
                 </p>
                 <p>
                   The form below is connected to a real system. Send it and it records
-                  your enquiry, alerts my phone within seconds, and lets me know if
-                  anything failed on the way.
+                  your enquiry and alerts my phone within seconds.
                 </p>
               </div>
             </div>
@@ -831,9 +893,8 @@ export default function App() {
                   you would find out about later.
                 </p>
                 <p>
-                  What I can show you instead is the work: a system running live, and a
-                  written log of all thirty-nine things that broke while I built it —
-                  what caused each one and how it was fixed.
+                  What I can show you instead is the work: this page, the systems behind
+                  it, and the three YouTube channels I run on the same tools.
                 </p>
                 <p className="text-cx-text">
                   Most people selling this cannot show you either. No client list, but
@@ -908,7 +969,7 @@ export default function App() {
               href={waLink('Hi John, I just filled in the form on your site.')}
               target="_blank"
               rel="noreferrer"
-              className="mt-7 inline-block rounded-xl bg-gradient-to-r from-cx-accent to-cx-accent-end px-7 py-3.5 text-[19px] font-bold text-white"
+              className="mt-7 inline-block rounded-xl bg-gradient-to-r from-cx-accent to-cx-accent-end px-7 py-3.5 text-[19px] font-bold text-cx-bg"
             >
               Open WhatsApp
             </a>
@@ -936,7 +997,7 @@ export default function App() {
                 href={handOff.wa}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-xl bg-gradient-to-r from-cx-accent to-cx-accent-end px-7 py-3.5 text-[19px] font-bold text-white shadow-lg shadow-cx-accent/20 transition hover:opacity-90"
+                className="rounded-xl bg-gradient-to-r from-cx-accent to-cx-accent-end px-7 py-3.5 text-[19px] font-bold text-cx-bg shadow-lg shadow-cx-accent/20 transition hover:opacity-90"
               >
                 Send it on WhatsApp
               </a>
@@ -1000,7 +1061,7 @@ export default function App() {
             <button
               type="submit"
               disabled={busy}
-              className="w-full rounded-xl bg-gradient-to-r from-cx-accent to-cx-accent-end px-7 py-4 text-[19px] font-bold text-white shadow-lg shadow-cx-accent/20 transition hover:opacity-90 disabled:opacity-60"
+              className="w-full rounded-xl bg-gradient-to-r from-cx-accent to-cx-accent-end px-7 py-4 text-[19px] font-bold text-cx-bg shadow-lg shadow-cx-accent/20 transition hover:opacity-90 disabled:opacity-60"
             >
               {busy ? 'Sending…' : 'Send it'}
             </button>
@@ -1037,7 +1098,7 @@ export default function App() {
           href={waLink('Hi John, I saw your site.')}
           target="_blank"
           rel="noreferrer"
-          className="block rounded-xl bg-gradient-to-r from-cx-accent to-cx-accent-end px-6 py-3.5 text-center text-[19px] font-bold text-white"
+          className="block rounded-xl bg-gradient-to-r from-cx-accent to-cx-accent-end px-6 py-3.5 text-center text-[19px] font-bold text-cx-bg"
         >
           WhatsApp me
         </a>
