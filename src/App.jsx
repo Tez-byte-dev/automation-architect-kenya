@@ -429,7 +429,7 @@ export default function App() {
         <div className="cx-grid absolute inset-0 opacity-60" />
         <div
           className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
-          style={{ background: 'radial-gradient(circle, #F4B000 0%, #FF8A3D 40%, transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, #d6b060 0%, #9c7329 40%, transparent 70%)' }}
         />
         <div className="relative mx-auto max-w-6xl px-6 py-24 sm:py-32">
           <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-cx-border bg-cx-surface/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-cx-muted">
@@ -539,7 +539,7 @@ export default function App() {
                 <h3 className="font-display text-xl font-bold">{p.name}</h3>
                 <p className="mt-4 flex items-baseline gap-1.5">
                   <span className="text-sm font-semibold text-cx-muted">KSh</span>
-                  <span className="font-display text-4xl font-extrabold tracking-tight">{p.price}</span>
+                  <span className="font-display text-4xl font-bold">{p.price}</span>
                 </p>
                 <p className="mt-2 text-sm text-cx-muted">
                   {p.time} · {p.who}
@@ -639,7 +639,7 @@ export default function App() {
                   <h3 className="font-display text-xl font-bold">{p.name}</h3>
                   <p className="mt-4 flex items-baseline gap-1.5">
                     <span className="text-sm font-semibold text-cx-muted">KSh</span>
-                    <span className="font-display text-4xl font-extrabold tracking-tight">{p.price}</span>
+                    <span className="font-display text-4xl font-bold">{p.price}</span>
                   </p>
                   <p className="mt-2 text-sm text-cx-muted">{p.time} · {p.who}</p>
 
@@ -711,7 +711,7 @@ export default function App() {
                   <h3 className="font-display text-xl font-bold">{m.name}</h3>
                   <p className="mt-4 flex items-baseline gap-1.5">
                     <span className="text-sm font-semibold text-cx-muted">KSh</span>
-                    <span className="font-display text-4xl font-extrabold tracking-tight">{m.price}</span>
+                    <span className="font-display text-4xl font-bold">{m.price}</span>
                     <span className="text-sm font-semibold text-cx-muted">/ month</span>
                   </p>
                   <p className="mt-2 text-sm text-cx-muted">{m.who}</p>
